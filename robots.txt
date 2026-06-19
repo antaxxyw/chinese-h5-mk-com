@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antaxxyw.github.io/chinese-h5-mk-com/sitemap.xml

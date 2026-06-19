@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>mk体育 · 简明指南与访问提醒</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1e2b3a;
+      line-height: 1.6;
+      padding: 0 20px 60px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* 顶部留白 + 小装饰 */
+    .page-header {
+      margin: 48px 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .page-header span {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #39857a;
+      background: #e0f2ef;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #12443c;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      background: #dcebe8;
+      padding: 18px 24px;
+      border-radius: 28px;
+      margin: 10px 0 30px;
+      color: #1a423b;
+      border-left: 6px solid #2d786c;
+      box-shadow: 0 2px 8px rgba(25, 90, 80, 0.05);
+    }
+
+    /* 网格卡片模块 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin: 32px 0 36px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      box-shadow: 0 4px 14px rgba(40, 100, 90, 0.06);
+      transition: all 0.2s ease;
+      border: 1px solid #e1efec;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(30, 100, 90, 0.08);
+      border-color: #9acfc4;
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b423a;
+      margin-bottom: 14px;
+    }
+
+    .card h3 i {
+      font-style: normal;
+      background: #d3ede6;
+      width: 32px;
+      height: 32px;
+      border-radius: 40%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f6a5e;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      font-size: 0.98rem;
+      color: #2e404a;
+      margin: 8px 0 0;
+    }
+
+    .card small {
+      display: block;
+      margin-top: 14px;
+      color: #46776d;
+      font-size: 0.85rem;
+      border-top: 1px dashed #d2e7e1;
+      padding-top: 12px;
+    }
+
+    /* 使用建议 + 提醒面板 */
+    .advice-panel {
+      background: #e2f1ed;
+      border-radius: 28px;
+      padding: 30px 28px;
+      margin: 28px 0 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+      border: 1px solid #b7d9d0;
+    }
+
+    .advice-left {
+      flex: 2;
+      min-width: 220px;
+    }
+
+    .advice-left h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #06443a;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .advice-left p {
+      font-size: 0.98rem;
+      color: #193f38;
+      margin-bottom: 12px;
+    }
+
+    .advice-right {
+      flex: 1.2;
+      background: #cde3dd;
+      padding: 16px 18px;
+      border-radius: 20px;
+      min-width: 160px;
+    }
+
+    .advice-right strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #003f34;
+      margin-bottom: 8px;
+    }
+
+    .advice-right ul {
+      list-style: none;
+      margin: 0;
+    }
+
+    .advice-right ul li {
+      font-size: 0.9rem;
+      padding: 6px 0 6px 22px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="%23217363"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>') left center no-repeat;
+      background-size: 14px;
+      color: #083a30;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      margin: 30px 0 28px;
+      background: white;
+      border-radius: 28px;
+      padding: 28px 28px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      border: 1px solid #dceee8;
+    }
+
+    .faq-mini h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #06443a;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #dfece7;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      color: #175249;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .faq-item p {
+      font-size: 0.93rem;
+      color: #2f4b44;
+      margin: 0;
+    }
+
+    .badge-link {
+      display: inline-block;
+      background: #2f786c;
+      color: white;
+      padding: 0 6px 2px;
+      border-radius: 14px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .badge-link:hover {
+      background: #1f5b50;
+    }
+
+    .inline-link {
+      color: #1d6b5c;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 2px solid #b0d5cb;
+      transition: border-color 0.15s;
+    }
+
+    .inline-link:hover {
+      border-bottom-color: #174a3f;
+    }
+
+    /* 底部 */
+    .footer-note {
+      margin-top: 40px;
+      padding: 24px 0 0;
+      border-top: 2px solid #d6e7e1;
+      font-size: 0.85rem;
+      color: #416a60;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .footer-note a {
+      color: #1f685a;
+      text-decoration: none;
+      border-bottom: 1px dotted;
+    }
+
+    .footer-note a:hover {
+      border-bottom: 1px solid #0f463b;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body { padding: 0 14px 40px; }
+      h1 { font-size: 1.9rem; }
+      .hero-sub { font-size: 1rem; padding: 14px 18px; }
+      .grid-cards { grid-template-columns: 1fr; }
+      .advice-panel { flex-direction: column; padding: 22px; }
+      .faq-mini { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- 页眉 / 标题区 -->
+    <header class="page-header">
+      <span>📘 简明指南</span>
+      <h1>mk体育 · 日常使用 &amp; 访问思路</h1>
+    </header>
+
+    <div class="hero-sub">
+      ⚡ 不用复杂术语，从实用角度了解 <a href="https://chinese-h5-mk.com" class="inline-link">mk体育</a> 的功能与访问策略。
+    </div>
+
+    <!-- 亮点卡片网格 -->
+    <section class="grid-cards">
+      <div class="card">
+        <h3><i>📋</i> 内容摘要</h3>
+        <p>平台以体育资讯、数据分析和社区讨论为主，覆盖热门联赛及小众项目。界面偏轻量，移动端适配较完整。</p>
+        <small>适合快速查阅赛程、比分和短评。</small>
+      </div>
+      <div class="card">
+        <h3><i>✨</i> 功能亮点</h3>
+        <p>实时比分卡片、自定义关注列表、简洁的直播回放导航。没有过度广告，信息层级比较清晰。</p>
+        <small>尤其是“我的赛事”模块，减少信息过载。</small>
+      </div>
+      <div class="card">
+        <h3><i>🧭</i> 使用建议</h3>
+        <p>建议先浏览热门板块，再根据兴趣收藏频道。移动端使用效果更流畅，横屏查看数据表更舒适。</p>
+        <small>配合浏览器书签或桌面快捷方式更方便。</small>
+      </div>
+      <div class="card">
+        <h3><i>🔐</i> 访问说明</h3>
+        <p>直接通过域名访问即可，无需额外配置。部分区域可能需要稳定网络，建议使用主流浏览器并保持更新。</p>
+        <small>请从官方地址进入，避免镜像或第三方入口。</small>
+      </div>
+    </section>
+
+    <!-- 使用建议 + 可信提醒 -->
+    <div class="advice-panel">
+      <div class="advice-left">
+        <h4>📎 更好的浏览体验</h4>
+        <p>如果你热衷体育内容，可以从 <a href="https://chinese-h5-mk.com" class="badge-link" style="text-decoration: none; background: none; color: #0f5b4a; border-bottom: 1px solid #3c8d7c;">mk体育</a> 首页开始。先花几分钟熟悉模块分布：赛事日历、热门讨论、数据榜单。将常用比赛加入“关注”，下次打开一目了然。</p>
+        <p>日常使用不必一次浏览所有内容，分时段查看更新反而更轻松。移动端下拉刷新即可获取最新比分。</p>
+      </div>
+      <div class="advice-right">
+        <strong>🔔 提醒 · 保持克制</strong>
+        <ul>
+          <li>只认准官方域名</li>
+          <li>不要轻信非官方插件</li>
+          <li>不分享个人账号给他人</li>
+          <li>注意网络环境安全</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+      <h4>❓ 常见想法（FAQ 摘要）</h4>
+      <div class="faq-item">
+        <strong>一定要注册吗？</strong>
+        <p>不强制。浏览赛程、比分、文章都可以直接访问。部分互动功能（评论、收藏）需要轻量注册。</p>
+      </div>
+      <div class="faq-item">
+        <strong>移动端和电脑端差别大吗？</strong>
+        <p>核心功能一致，移动端针对触控做了优化，底部导航更顺手。电脑端适合多标签对比数据。</p>
+      </div>
+      <div class="faq-item">
+        <strong>有没有付费内容？</strong>
+        <p>绝大多数内容免费，无隐形消费。个别深度数据分析或历史数据库可能设有限制，但日常使用足够。</p>
+      </div>
+    </div>
+
+    <!-- 一句话嵌入链接（自然融入） -->
+    <p style="background: #e6f3ef; padding: 14px 20px; border-radius: 30px; font-size: 0.98rem; margin: 24px 0 10px; color: #15453d;">
+      🏀 不论你关注足球、篮球还是网球，<a href="https://chinese-h5-mk.com" class="inline-link" style="border-bottom-width: 3px;">mk体育</a> 都提供了一种比较直接的追踪方式 — 没有信息噪音，只需按你的节奏使用。
+    </p>
+
+    <!-- 底部 -->
+    <footer class="footer-note">
+      <span>mk体育 · 简明介绍页</span>
+      <span>内容仅供功能说明，不构成任何投资或使用建议。</span>
+      <a href="https://chinese-h5-mk.com">mk体育</a>
+    </footer>
+
+  </div>
+</body>
+</html>
